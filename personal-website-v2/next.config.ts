@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+// The finance guide is a separate Vercel project; proxy its sub-path so it lives on this domain.
+const FINANCE_GUIDE_ORIGIN = process.env.FINANCE_GUIDE_ORIGIN ?? "https://canadian-financial-starter-guide.vercel.app";
+
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/canadian-financial-starter-guide", destination: `${FINANCE_GUIDE_ORIGIN}/canadian-financial-starter-guide/` },
+      { source: "/canadian-financial-starter-guide/:path*", destination: `${FINANCE_GUIDE_ORIGIN}/canadian-financial-starter-guide/:path*` },
+    ];
+  },
   images: {
     remotePatterns: [
       {
