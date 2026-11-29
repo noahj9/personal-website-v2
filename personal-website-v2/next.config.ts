@@ -6,6 +6,8 @@ const FINANCE_GUIDE_ORIGIN = process.env.FINANCE_GUIDE_ORIGIN ?? "https://canadi
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
+      // Vercel Analytics for the guide: its internal /_vercel route only exists at the project root.
+      { source: "/canadian-financial-starter-guide/_vercel/insights/:path*", destination: `${FINANCE_GUIDE_ORIGIN}/_vercel/insights/:path*` },
       { source: "/canadian-financial-starter-guide", destination: `${FINANCE_GUIDE_ORIGIN}/canadian-financial-starter-guide/` },
       { source: "/canadian-financial-starter-guide/:path*", destination: `${FINANCE_GUIDE_ORIGIN}/canadian-financial-starter-guide/:path*` },
     ];
